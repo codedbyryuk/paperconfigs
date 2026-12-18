@@ -1,17 +1,23 @@
 {
-  "name": "paperlauncher-dots",
+  "name": "paperconfigs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -21,6 +27,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
   }
 }

@@ -10,9 +10,14 @@
 !.yarn/releases
 !.yarn/versions
 
+
+.env
+.env.*   
 # testing
 /coverage
-
+# Cloudflare / OpenNext
+/.open-next/
+/.wrangler/                                                 
 # next.js
 /.next/
 /out/
