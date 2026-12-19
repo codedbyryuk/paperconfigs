@@ -1,10 +1,12 @@
-
+"use client"
 import Link from "next/link";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub,FaSearch } from "react-icons/fa";
+import { useSearch } from "@/context/searchContext";
 
 export default function Navbar() {
+  const { searchQuery, setSearchQuery } = useSearch();
   return (
-   <nav className="flex items-stretch justify-between w-full min-h-[50px] text-[#141414] border-2 border-[#141414]">
+    <nav className="flex items-stretch justify-between w-full min-h-[50px] text-[#141414] border-2 border-[#141414]">
 
       <Link
         href="/"
@@ -17,31 +19,39 @@ export default function Navbar() {
         <Link
           href="https://github.com/codedbyryuk/paperconfigs"
           target="_blank"
-          className="px-6 flex items-center justify-center border-l-2 border-[#141414]"
+          className="px-6 flex items-center justify-center  hover:bg-[#141414] hover:text-[#ede6d6] border-l-2 border-[#141414]"
         >
           <FaGithub size={24} />
         </Link>
 
-        <Link
+        {/* <Link
           href="/sponsor"
           className="px-6 flex items-center border-l-2 border-[#141414]"
         >
           Sponsor
-        </Link>
+        </Link> */}
 
         <Link
           href="/submit"
-          className="px-6 flex items-center border-l-2 border-[#141414]"
+          className="px-6 flex items-center border-l-2 hover:bg-[#141414] hover:text-[#ede6d6] border-[#141414]"
         >
           Submit
         </Link>
 
-        <Link
-          href="/explore"
-          className="px-6 flex items-center border-l-2 border-[#141414]"
-        >
-          Search
-        </Link>
+        <div className="px-5 flex items-center border-l-2 border-[#141414]">
+          
+          <input
+            type="search"
+            placeholder="Search setups..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-48 bg-transparent outline-none text-[#141414] placeholder:text-[#777166]"
+          />
+          {searchQuery ==="" &&(
+            <FaSearch/>
+          )}
+          
+        </div>
       </div>
 
     </nav>

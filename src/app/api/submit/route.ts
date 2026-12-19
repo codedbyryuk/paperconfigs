@@ -1,6 +1,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { z } from "zod";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const MAX_CONFIG_SIZE = 2 * 1024 * 1024;
 const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
@@ -23,14 +25,114 @@ function createSlug(title: string) {
     return `${base || "setup"}-${crypto.randomUUID().slice(0, 8)}`;
 }
 
-export async function POST(request: NextRequest) {
+const redditUrlSchema = z.string().url().refine((value: string) => {
+    const url = new URL(value);
+
+    return (
+        url.protocol === "https:" &&
+        (url.hostname === "reddit.com" ||
+            url.hostname === "www.reddit.com")
+    );
+}, {
+    message: "Please enter a valid Reddit post URL."
+});
+
+export async function POST(request: Request) {
     const uploadedPaths: string[] = [];
 
     try {
+
+        const { env } = getCloudflareContext();
+
+        const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+
+        const { success: allowed } = await env.SUBMIT_RATE_LIMITER.limit({
+            key: ip,
+        });
+
+        if (!allowed) {
+            return NextResponse.json(
+                { error: "Too many submissions. Please wait a minute and try again." },
+                { status: 429 }
+            );
+        }
         const formData = await request.formData();
+        const turnstileToken = formData.get("turnstileToken")?.toString();
+
+        if (!turnstileToken) {
+            return NextResponse.json(
+                { error: "CAPTCHA verification required." },
+                { status: 400 }
+            );
+        }
+
+        const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+
+        if (!turnstileSecret) {
+            console.error("Missing TURNSTILE_SECRET_KEY");
+            return NextResponse.json(
+                { error: "Server CAPTCHA configuration error." },
+                { status: 500 }
+            );
+        }
+
+        try {
+            const verificationResponse = await fetch(
+                "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: new URLSearchParams({
+                        secret: turnstileSecret,
+                        response: turnstileToken,
+                    }),
+                    signal: AbortSignal.timeout(10000),
+                }
+            );
+
+            if (!verificationResponse.ok) {
+                throw new Error("Turnstile verification request failed.");
+            }
+
+            const verification = await verificationResponse.json() as {
+                success: boolean;
+            };
+
+            if (!verification.success) {
+                return NextResponse.json(
+                    { error: "CAPTCHA verification failed. Please try again." },
+                    { status: 403 }
+                );
+            }
+        } catch (error) {
+            console.error("Turnstile error:", error);
+
+            return NextResponse.json(
+                { error: "CAPTCHA verification unavailable. Please try again." },
+                { status: 502 }
+            );
+        }
 
         const title = formData.get("title");
         const author = formData.get("author");
+        const rawRedditUrl = formData.get("reddit_url");
+        const redditUrl = rawRedditUrl?.toString().trim() || "";
+        let validatedRedditUrl: string | null = null;
+
+        if (redditUrl) {
+            const result = redditUrlSchema.safeParse(redditUrl);
+
+            if (!result.success) {
+                return NextResponse.json(
+                    { error: "Invalid Reddit URL." },
+                    { status: 400 }
+                );
+            }
+
+            validatedRedditUrl = result.data;
+        }
         const description = formData.get("description");
         const config = formData.get("config");
         const screenshots = formData.getAll("screenshots");
@@ -224,6 +326,7 @@ export async function POST(request: NextRequest) {
                 tags,
                 config_path: configPath,
                 preview_paths: previewPaths,
+                reddit_url: validatedRedditUrl,
             })
             .select("id, slug")
             .single();

@@ -1,13 +1,14 @@
 import { connection } from "next/server";
 import { supabase } from "@/lib/supabase";
 import GalleryCard from "@/components/galleryCard";
+import GalleryFilters from "./galleryFilters";
 
 export default async function Gallery() {
     await connection();
 
     const { data: setups, error } = await supabase
         .from("setups")
-        .select("id, slug, title, author, tags, downloads, preview_paths")
+        .select("id, slug, title, author, tags, downloads, preview_paths, created_at, reddit_url")
         .order("created_at", { ascending: false });
 
     if (error) {
@@ -39,6 +40,9 @@ export default async function Gallery() {
             image,
             downloads: setup.downloads,
             tags: setup.tags ?? [],
+            created_at:setup.created_at,
+            reddit_url: setup.reddit_url,
+            
         };
     });
 
@@ -59,11 +63,7 @@ export default async function Gallery() {
                     No setups have been published yet. Be the first to share one!
                 </p>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {formattedSetups.map((setup) => (
-                        <GalleryCard key={setup.id} setup={setup} />
-                    ))}
-                </div>
+                <GalleryFilters setups={formattedSetups}/>
             )}
         </section>
     );

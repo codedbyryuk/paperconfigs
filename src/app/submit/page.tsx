@@ -2,12 +2,15 @@
 "use client";
 
 import { useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
+
 
 export default function SubmitPage() {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
     const [success, setSuccess] = useState(false);
     const [screenshots, setScreenshots] = useState<File[]>([]);
+    const [turnstileToken, setTurnstileToken] = useState("");
 
     function handleScreenshotChange(
         e: React.ChangeEvent<HTMLInputElement>
@@ -38,6 +41,14 @@ export default function SubmitPage() {
 
         const form = e.currentTarget;
         const formData = new FormData(form);
+
+        if (!turnstileToken) {
+            setMessage("Please complete the CAPTCHA.");
+            setLoading(false);
+            return;
+        }
+
+        formData.append("turnstileToken", turnstileToken);
 
         const config = formData.get("config") as File;
 
@@ -73,7 +84,12 @@ export default function SubmitPage() {
                 body: formData,
             });
 
-            const result = await response.json();
+            const result: {
+                error?: string;
+                setup: {
+                    slug: string;
+                };
+            } = await response.json();
 
             if (!response.ok) {
                 throw new Error(result.error || "Submission failed.");
@@ -163,6 +179,21 @@ export default function SubmitPage() {
                                 className="w-full bg-transparent border-b-2 border-[#141414] py-3 outline-none"
                             />
                         </div>
+                        <div>
+                            <label className="block text-[18px] mb-2">
+                                Reddit post URL (optional)
+                            </label>
+
+                            <input
+                                type="url"
+                                name="reddit_url"
+
+                                maxLength={2048}
+                                placeholder="https://www.reddit.com/r/..."
+                                className="w-full bg-transparent border-b-2 border-[#141414] py-3 outline-none"
+                            />
+                        </div>
+
 
                         <div>
                             <label className="block text-[18px] mb-2">
@@ -198,8 +229,8 @@ export default function SubmitPage() {
                                                 )
                                             }
                                             className={`border border-[#141414] px-4 py-2 text-[18px] transition-colors ${selected
-                                                    ? "bg-[#141414] text-[#ede6d6]"
-                                                    : "bg-transparent text-[#141414] hover:bg-[#d9d1c0]"
+                                                ? "bg-[#141414] text-[#ede6d6]"
+                                                : "bg-transparent text-[#141414] hover:bg-[#d9d1c0]"
                                                 }`}
                                         >
                                             {selected ? "✓ " : "+ "}{tag}
@@ -297,9 +328,16 @@ export default function SubmitPage() {
                             </div>
                         )}
 
+                        <Turnstile
+                            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                            onSuccess={(token) => setTurnstileToken(token)}
+                            onExpire={() => setTurnstileToken("")}
+                            onError={() => setTurnstileToken("")}
+                        />
+
                         <button
                             type="submit"
-                            disabled={loading}
+                            disabled={loading || !turnstileToken}
                             className="border-2 border-[#141414] w-full px-6 py-3 hover:bg-[#141414] hover:text-[#ede6d6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {loading ? "Publishing..." : "Submit setup ↗"}

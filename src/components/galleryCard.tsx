@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { FaRedditAlien } from "react-icons/fa";
 
 interface Setup {
     id: string;
     title: string;
     author: string;
+     reddit_url:string | null;
     image: string;
+   
     downloads: number;
     tags: string[];
 }
@@ -41,22 +44,38 @@ export default function GalleryCard({ setup }: GalleryCardProps) {
                             by {setup.author}
                         </p>
                     </div>
+                </div>
+            </Link>
+
+            <div className="flex justify-between items-center mt-2">
+                <div className="flex gap-2 flex-wrap">
+                    {setup.tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="text-[16px] border border-[#141414] px-2 py-1 text-[#141414]"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                    {setup.reddit_url && (
+                        <a
+                            href={setup.reddit_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View Reddit post"
+                            className="hover:opacity-70 transition-opacity"
+                        >
+                            <FaRedditAlien size={30} color="#141414" />
+                        </a>
+                    )}
 
                     <span className="text-[16px] text-[#777166]">
                         ↓ {setup.downloads}
                     </span>
                 </div>
-            </Link>
-
-            <div className="flex gap-2 mt-2 flex-wrap">
-                {setup.tags.map((tag) => (
-                    <span
-                        key={tag}
-                        className="text-[16px] border border-[#141414] px-2 py-1 text-[#141414]"
-                    >
-                        {tag}
-                    </span>
-                ))}
             </div>
         </article>
     );

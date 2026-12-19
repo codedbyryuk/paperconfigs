@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { FaRedditAlien } from "react-icons/fa";
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -127,6 +128,17 @@ async function SetupContent({ params }: Props) {
                             {setup.downloads}
                         </p>
                     </div>
+                    {setup.reddit_url && (
+                        <a
+                            href={setup.reddit_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View Reddit post"
+                            className="hover:opacity-70 transition-opacity"
+                        >
+                            <FaRedditAlien size={24} />
+                        </a>
+                    )}
 
                     <a
                         href={`/api/download/${setup.slug}`}

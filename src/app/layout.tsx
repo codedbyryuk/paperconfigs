@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SearchProvider } from "@/context/searchContext";
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +24,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+
+        <SearchProvider>
+          {children}
+        </SearchProvider>
+      </body>
     </html>
   );
 }
