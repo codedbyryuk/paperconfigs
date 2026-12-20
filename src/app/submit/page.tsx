@@ -17,12 +17,22 @@ export default function SubmitPage() {
         e: React.ChangeEvent<HTMLInputElement>
     ) {
         const selected = Array.from(e.target.files || []);
+        const tooBig = selected.filter((file) => file.size > 1 * 1024 * 1024);
+        const valid = selected.filter((file) => file.size <= 1 * 1024 * 1024);
+
+        if (tooBig.length > 0) {
+            setSuccess(false);
+            setMessage(
+                `${tooBig.map((f) => f.name).join(", ")} exceeds the 1 MB limit and was not added.`
+            );
+        } else {
+            setMessage("");
+        }
 
         setScreenshots((previous) => {
             const remaining = 3 - previous.length;
-            return [...previous, ...selected.slice(0, remaining)];
+            return [...previous, ...valid.slice(0, remaining)];
         });
-
 
         e.target.value = "";
     }
@@ -58,6 +68,11 @@ export default function SubmitPage() {
             setLoading(false);
             return;
         }
+        if (config.size > 1 * 1024 * 1024) {
+            setMessage("Your config file exceeds the 1 MB limit.");
+            setLoading(false);
+            return;
+        }
 
         if (screenshots.length > 3) {
             setMessage("You can upload a maximum of 3 screenshots.");
@@ -66,8 +81,8 @@ export default function SubmitPage() {
         }
 
         for (const file of screenshots) {
-            if (file.size > 3 * 1024 * 1024) {
-                setMessage(`${file.name} exceeds the 3 MB limit.`);
+            if (file.size > 1 * 1024 * 1024) {
+                setMessage(`${file.name} exceeds the 1 MB limit.`);
                 setLoading(false);
                 return;
             }

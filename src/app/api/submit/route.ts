@@ -2,10 +2,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { z } from "zod";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 
-const MAX_CONFIG_SIZE = 2 * 1024 * 1024;
-const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
+const ratelimit = new Ratelimit({
+    redis: Redis.fromEnv(),
+    limiter: Ratelimit.slidingWindow(3, "60 s"),
+    prefix: "submit",
+});
+
+const MAX_CONFIG_SIZE = 1 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 1 * 1024 * 1024;
 const MAX_SCREENSHOTS = 3;
 
 const allowedImageTypes = [
@@ -42,13 +49,12 @@ export async function POST(request: Request) {
 
     try {
 
-        const { env } = getCloudflareContext();
+        // const { env } = getCloudflareContext();
 
-        const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+        const ip =
+            request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
 
-        const { success: allowed } = await env.SUBMIT_RATE_LIMITER.limit({
-            key: ip,
-        });
+        const { success: allowed } = await ratelimit.limit(ip);
 
         if (!allowed) {
             return NextResponse.json(
@@ -223,7 +229,7 @@ export async function POST(request: Request) {
             !config.name.toLowerCase().endsWith(".json")
         ) {
             return NextResponse.json(
-                { error: "Invalid JSON file or file exceeds 2 MB." },
+                { error: "Invalid JSON file or file exceeds 1 MB." },
                 { status: 400 }
             );
         }
@@ -266,7 +272,7 @@ export async function POST(request: Request) {
                 screenshot.size > MAX_IMAGE_SIZE
             ) {
                 return NextResponse.json(
-                    { error: "Screenshots must be PNG, JPEG or WebP files under 3 MB each." },
+                    { error: "Screenshots must be PNG, JPEG or WebP files under 1 MB each." },
                     { status: 400 }
                 );
             }
