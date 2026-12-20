@@ -6,7 +6,7 @@ PaperConfigs is a community gallery for sharing, discovering, and downloading cu
 
 Built for people who enjoy customizing their home screens and want an easy way to share their creations with others.
 
-🌐 **Website:** [PaperConfigs](https://paperconfigs.pages.dev)
+🌐 **Website:** [PaperConfigs](https://paperconfigs.vercel.app)
 
 ---
 
@@ -110,7 +110,7 @@ Contributions, suggestions, and bug reports are welcome!
 3. Make your changes.
 4. Submit a pull request.
 
-For setup submissions, visit the [PaperConfigs website](https://paperconfigs.pages.dev/).
+For setup submissions, visit the [PaperConfigs website](https://paperconfigs.vercel.app/).
 
 ## Privacy Notice
 
