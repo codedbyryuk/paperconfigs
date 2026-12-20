@@ -53,9 +53,7 @@ export default async function Gallery() {
                     Community setups
                 </h2>
 
-                <span className="text-sm text-[#777166]">
-                    {formattedSetups.length} setups
-                </span>
+               
             </div>
 
             {formattedSetups.length === 0 ? (

@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaperConfigs
+
+**A place for setups worth sharing.**
+
+PaperConfigs is a community gallery for sharing, discovering, and downloading custom [Paper Launcher](https://play.google.com/store/apps/details?id=com.paperlauncher) setups.
+
+Built for people who enjoy customizing their home screens and want an easy way to share their creations with others.
+
+🌐 **Website:** [PaperConfigs](https://paperconfigs.pages.dev)
+
+---
+
+## Features
+
+- **Community Gallery** — Browse setups shared by other users.
+- **Setup Downloads** — Download configurations as JSON files.
+- **Screenshots** — Preview setups before downloading them.
+- **Search & Filters** — Find setups by title, creator, or tags.
+- **Sorting** — Sort by newest, oldest, or most downloaded.
+- **Reddit Integration** — Link setups to their original Reddit posts.
+- **Open Submissions** — Share your own setup without creating an account.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend and application framework |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Supabase | Database and file storage |
+| Cloudflare Workers | Deployment and hosting |
+| Cloudflare Turnstile | Submission protection |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- A Supabase project
+- A Cloudflare Turnstile site key and secret key
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/codedbyryuk/paperconfigs.git
+cd paperconfigs
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create your environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Add your credentials to `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+paperconfigs/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── setup/
+│   │   ├── submit/
+│   │   └── page.tsx
+│   ├── components/
+│   ├── context/
+│   ├── lib/
+│   └── sections/
+├── .env.example
+├── next.config.ts
+├── wrangler.jsonc
+└── package.json
+```
 
-## Learn More
+## Contributing
 
-To learn more about Next.js, take a look at the following resources:
+Contributions, suggestions, and bug reports are welcome!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes.
+4. Submit a pull request.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For setup submissions, visit the [PaperConfigs website](https://paperconfigs.pages.dev/).
 
-## Deploy on Vercel
+## Privacy Notice
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Paper Launcher backup files may contain the contents of the Note page.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before sharing a configuration, make sure your backup does not contain passwords, recovery phrases, private codes, or other sensitive information.
+
+Uploaded configurations and their associated previews are publicly accessible.
+
+## Credits
+
+- [Paper Launcher](https://play.google.com/store/apps/details?id=com.paperlauncher&hl=en_US&pli=1) — The launcher that inspired this project.
+- [Paper Launcher Community](https://www.reddit.com/r/PaperLauncher/) — For creating and sharing amazing setups.
+
+---
+
+**Made with care by [Fahim Akhtar](https://github.com/codedbyryuk).**
+

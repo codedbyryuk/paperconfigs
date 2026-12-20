@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FaRedditAlien } from "react-icons/fa";
+import DownloadButton from "@/components/downloadBtn";
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -140,12 +141,7 @@ async function SetupContent({ params }: Props) {
                         </a>
                     )}
 
-                    <a
-                        href={`/api/download/${setup.slug}`}
-                        className="bg-[#141414] text-[#ede6d6] p-4 text-center hover:bg-[#333] transition"
-                    >
-                        Download configuration ↓
-                    </a>
+                   <DownloadButton slug={setup.slug} />
                 </div>
             </section>
         </main>

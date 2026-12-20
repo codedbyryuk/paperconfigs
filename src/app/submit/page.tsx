@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { Turnstile } from "@marsidev/react-turnstile";
+import { IoWarningSharp } from "react-icons/io5";
 
 
 export default function SubmitPage() {
@@ -125,21 +126,22 @@ export default function SubmitPage() {
     ];
 
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
+    const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
     return (
         <main className="min-h-screen bg-[#ede6d6] p-4 text-[#141414]">
-            <div className="border-[#141414] min-h-[90vh] p-6">
+            <div className="border-[#141414] min-h-[90vh] p-2 sm:p-6">
 
                 <a href="/" className="text-[18px] underline">
                     ← Back to gallery
                 </a>
 
-                <div className="max-w-4xl border-[2px] p-8 mx-auto mt-16">
-                    <p className="text-[18px] text-[#777166] mb-3">
+                <div className="max-w-4xl border-[2px] p-4 sm:p-8 mx-auto mt-8 sm:mt-16">
+                    <p className="text-[16px] sm:text-[18px] text-[#777166] mb-3">
                         COMMUNITY CONTRIBUTION
                     </p>
 
-                    <h1 className="text-5xl font-semibold tracking-tight">
+                    <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
                         Share your setup.
                     </h1>
 
@@ -148,7 +150,7 @@ export default function SubmitPage() {
                         configuration and let others use it.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="mt-12 space-y-7">
+                    <form onSubmit={handleSubmit} className="mt-8 sm:mt-12 space-y-7">
 
                         <div>
                             <label className="block text-[18px] mb-2">
@@ -179,6 +181,7 @@ export default function SubmitPage() {
                                 className="w-full bg-transparent border-b-2 border-[#141414] py-3 outline-none"
                             />
                         </div>
+
                         <div>
                             <label className="block text-[18px] mb-2">
                                 Reddit post URL (optional)
@@ -187,13 +190,11 @@ export default function SubmitPage() {
                             <input
                                 type="url"
                                 name="reddit_url"
-
                                 maxLength={2048}
                                 placeholder="https://www.reddit.com/r/..."
                                 className="w-full bg-transparent border-b-2 border-[#141414] py-3 outline-none"
                             />
                         </div>
-
 
                         <div>
                             <label className="block text-[18px] mb-2">
@@ -208,6 +209,7 @@ export default function SubmitPage() {
                                 className="w-full bg-transparent border-2 border-[#141414] p-3 outline-none resize-none"
                             />
                         </div>
+
                         <div>
                             <label className="block text-[18px] mb-3">
                                 Tags
@@ -228,7 +230,7 @@ export default function SubmitPage() {
                                                         : [...previous, tag]
                                                 )
                                             }
-                                            className={`border border-[#141414] px-4 py-2 text-[18px] transition-colors ${selected
+                                            className={`border border-[#141414] px-3 sm:px-4 py-2 text-[16px] sm:text-[18px] transition-colors ${selected
                                                 ? "bg-[#141414] text-[#ede6d6]"
                                                 : "bg-transparent text-[#141414] hover:bg-[#d9d1c0]"
                                                 }`}
@@ -244,6 +246,41 @@ export default function SubmitPage() {
                             </p>
                         </div>
 
+                        <div className="border-2 border-[#d2302a] p-4 sm:p-5 bg-[#d2302a]/5 flex flex-col gap-3">
+                            <span className="flex items-start sm:items-center gap-3 text-[#d2302a] text-lg sm:text-xl font-bold">
+                                <IoWarningSharp size={25} className="shrink-0" />
+                                Privacy warning — read before uploading
+                            </span>
+
+                            <p className="text-[#141414] text-[16px] sm:text-[20px] leading-relaxed">
+                                Paper Launcher backup files may contain the contents of your Note page, which could include private or sensitive information.
+                            </p>
+
+                            <ul className="list-disc pl-5 flex flex-col gap-2 text-[#141414] text-[16px] sm:text-[18px] leading-relaxed">
+                                <li>Delete your notes before exporting your backup.</li>
+                                <li>Never upload passwords, recovery phrases, private codes, or personal information.</li>
+                                <li>Double-check your JSON file before submitting.</li>
+                            </ul>
+
+                            <p className="text-[#141414] font-semibold text-[16px] sm:text-[18px] leading-relaxed">
+                                Only upload a backup file that you're comfortable sharing publicly.
+                            </p>
+
+                            <label className="flex items-start gap-3 text-[16px] sm:text-[18px] text-[#141414] cursor-pointer mt-3">
+                                <input
+                                    type="checkbox"
+                                    checked={privacyAccepted}
+                                    onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                                    className="mt-1 shrink-0 accent-[#d2302a]"
+                                />
+                                <span>
+                                    I've checked my backup file and confirm it doesn't contain
+                                    private or sensitive information. I understand that uploaded
+                                    setups are publicly accessible.
+                                </span>
+                            </label>
+                        </div>
+
                         <div>
                             <label className="block text-[18px] mb-2">
                                 Paper Launcher config (.json)
@@ -254,7 +291,7 @@ export default function SubmitPage() {
                                 name="config"
                                 accept=".json,application/json"
                                 required
-                                className="block w-full border-[2px] p-2 text-[18px]"
+                                className="block w-full border-[2px] p-2 text-[16px] sm:text-[18px]"
                             />
 
                             <p className="text-[16px] text-[#777166] mt-2">
@@ -263,12 +300,12 @@ export default function SubmitPage() {
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-2">
+                            <div className="flex flex-wrap justify-between items-center gap-x-4 mb-2">
                                 <label className="block text-[18px]">
                                     Screenshots
                                 </label>
 
-                                <span className="text-[18px] text-[#777166]">
+                                <span className="text-[16px] sm:text-[18px] text-[#777166]">
                                     {screenshots.length}/3 selected
                                 </span>
                             </div>
@@ -279,10 +316,10 @@ export default function SubmitPage() {
                                 multiple
                                 onChange={handleScreenshotChange}
                                 disabled={screenshots.length >= 3}
-                                className="block border-[2px] p-2 w-full text-[18px] disabled:opacity-50"
+                                className="block border-[2px] p-2 w-full text-[16px] sm:text-[18px] disabled:opacity-50"
                             />
 
-                            <p className="text-[18px] text-[#777166] mt-2">
+                            <p className="text-[16px] sm:text-[18px] text-[#777166] mt-2">
                                 Add up to 3 screenshots. Maximum 3 MB each.
                                 You can select more images after your first selection.
                             </p>
@@ -295,7 +332,7 @@ export default function SubmitPage() {
                                             className="flex justify-between items-center border border-[#141414] p-3"
                                         >
                                             <div className="min-w-0">
-                                                <p className="text-[18px] truncate">
+                                                <p className="text-[16px] sm:text-[18px] truncate">
                                                     {index + 1}. {file.name}
                                                 </p>
                                                 <p className="text-[16px] text-[#777166]">
@@ -306,7 +343,7 @@ export default function SubmitPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => removeScreenshot(index)}
-                                                className="underline text-[18px] ml-4 shrink-0"
+                                                className="underline text-[16px] sm:text-[18px] ml-4 shrink-0"
                                             >
                                                 Remove
                                             </button>
@@ -319,7 +356,7 @@ export default function SubmitPage() {
                         {message && (
                             <div
                                 aria-live="polite"
-                                className={`border-2 p-4 text-[18px] ${success
+                                className={`border-2 p-4 text-[16px] sm:text-[18px] break-words ${success
                                     ? "border-green-700 text-green-800"
                                     : "border-red-700 text-red-800"
                                     }`}
@@ -328,16 +365,18 @@ export default function SubmitPage() {
                             </div>
                         )}
 
-                        <Turnstile
-                            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                            onSuccess={(token) => setTurnstileToken(token)}
-                            onExpire={() => setTurnstileToken("")}
-                            onError={() => setTurnstileToken("")}
-                        />
+                        <div className="max-w-full overflow-x-auto">
+                            <Turnstile
+                                siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                                onSuccess={(token) => setTurnstileToken(token)}
+                                onExpire={() => setTurnstileToken("")}
+                                onError={() => setTurnstileToken("")}
+                            />
+                        </div>
 
                         <button
                             type="submit"
-                            disabled={loading || !turnstileToken}
+                            disabled={loading || !turnstileToken || !privacyAccepted}
                             className="border-2 border-[#141414] w-full px-6 py-3 hover:bg-[#141414] hover:text-[#ede6d6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {loading ? "Publishing..." : "Submit setup ↗"}

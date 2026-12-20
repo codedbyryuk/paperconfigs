@@ -11,10 +11,10 @@ interface Setup {
     created_at: string;
     title: string;
     author: string;
-    reddit_url:string | null;
+    reddit_url: string | null;
     image: string;
     downloads: number;
-    
+
     tags: string[];
 }
 
@@ -59,10 +59,9 @@ export default function GalleryFilters({ setups }: { setups: Setup[] }) {
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="flex flex-col items-start sm:flex-row sm:items-center justify-between flex-wrap gap-3">
 
-
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                     {availableTags.map((tag) => (
                         <button key={tag}
                             onClick={() => setActiveTag(tag)}
@@ -73,11 +72,10 @@ export default function GalleryFilters({ setups }: { setups: Setup[] }) {
                         >
                             {tag}
                         </button>
-
                     ))}
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                     <button
                         onClick={() => setSortBy("newest")}
                         className={
@@ -112,15 +110,14 @@ export default function GalleryFilters({ setups }: { setups: Setup[] }) {
                     </button>
                 </div>
 
-
             </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {sortedSetups.map((setup) => (
                     <GalleryCard key={setup.id} setup={setup} />
                 ))}
             </div>
-
-        </div >
+        </div>
     )
 }
 
