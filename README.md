@@ -28,7 +28,7 @@ Built for people who enjoy customizing their home screens and want an easy way t
 | TypeScript | Type safety |
 | Tailwind CSS | Styling |
 | Supabase | Database and file storage |
-| Cloudflare Workers | Deployment and hosting |
+| Vercel | Deployment and hosting |
 | Cloudflare Turnstile | Submission protection |
 
 ## Getting Started

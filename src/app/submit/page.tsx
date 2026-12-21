@@ -310,7 +310,7 @@ export default function SubmitPage() {
                             />
 
                             <p className="text-[16px] text-[#777166] mt-2">
-                                Maximum file size: 2 MB.
+                                Maximum file size: 1 MB.
                             </p>
                         </div>
 
@@ -335,7 +335,7 @@ export default function SubmitPage() {
                             />
 
                             <p className="text-[16px] sm:text-[18px] text-[#777166] mt-2">
-                                Add up to 3 screenshots. Maximum 3 MB each.
+                                Add up to 3 screenshots. Maximum 1 MB each.
                                 You can select more images after your first selection.
                             </p>
 
